@@ -1,5 +1,11 @@
 import type { InputRect } from "./types"
 
+function rectsTouchOrOverlap(a: InputRect, b: InputRect): boolean {
+  return (
+    a.minX <= b.maxX && a.maxX >= b.minX && a.minY <= b.maxY && a.maxY >= b.minY
+  )
+}
+
 export function applyCellMargin(cells: InputRect[], cellMargin: number) {
   if (!Number.isFinite(cellMargin) || cellMargin < 0) {
     throw new Error("cellMargin must be finite and nonnegative")
@@ -13,23 +19,20 @@ export function applyCellMargin(cells: InputRect[], cellMargin: number) {
     minY: cell.minY - cellMargin,
     maxY: cell.maxY + cellMargin,
   }))
-  const connectedCells = [expandedCells[0]!]
-  const remainingCells = expandedCells.slice(1)
-  while (remainingCells.length > 0) {
-    const nextIndex = remainingCells.findIndex((candidate) =>
-      connectedCells.some(
-        (connected) =>
-          connected.minX <= candidate.maxX &&
-          connected.maxX >= candidate.minX &&
-          connected.minY <= candidate.maxY &&
-          connected.maxY >= candidate.minY,
-      ),
-    )
-    if (nextIndex < 0) return expandedCells
-    connectedCells.push(...remainingCells.splice(nextIndex, 1))
+
+  for (let i = 0; i < cells.length; i++) {
+    for (let j = i + 1; j < cells.length; j++) {
+      if (
+        !rectsTouchOrOverlap(cells[i]!, cells[j]!) &&
+        rectsTouchOrOverlap(expandedCells[i]!, expandedCells[j]!)
+      ) {
+        // A margin merging any originally separated pair erases their
+        // separating boundary. Keep actual content bounds hard and relax
+        // only the requested margin.
+        return cells
+      }
+    }
   }
 
-  // A margin connecting every cell prevents any separating boundary.
-  // Keep actual content bounds hard and relax only the requested margin.
-  return cells
+  return expandedCells
 }
