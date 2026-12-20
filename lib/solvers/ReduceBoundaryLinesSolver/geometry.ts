@@ -112,8 +112,8 @@ const segmentCrossesRectInterior = (line: BLine, rect: InputRect) => {
     return (
       x1 > rect.minX + TOL &&
       x1 < rect.maxX - TOL &&
-      yMax > rect.minY + TOL &&
-      yMin < rect.maxY - TOL
+      yMax > rect.minY - TOL &&
+      yMin < rect.maxY + TOL
     )
   }
   if (Math.abs(y1 - y2) < TOL) {

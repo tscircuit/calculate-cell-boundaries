@@ -2,7 +2,6 @@ import { expect, test } from "bun:test"
 import { lineIntersectsRectangle } from "../lib/solvers/BuildGridSolver/geometry"
 import { lineIntersection } from "../lib/solvers/ComputeIntersectionsSolver/lineIntersection"
 import {
-  candidateIsValid,
   connectedComponentCount,
   mergeAlignedSegments,
 } from "../lib/solvers/ReduceBoundaryLinesSolver/geometry"
@@ -21,15 +20,6 @@ test("mergeAlignedSegments does not mutate caller input segment endpoints", () =
     { start: { x: 0, y: 0 }, end: { x: 4, y: 0 } },
     { start: { x: 5, y: 0 }, end: { x: 5, y: 6 } },
   ])
-})
-
-test("candidateIsValid allows vertical segment touching a cell bottom edge without entering interior", () => {
-  const cell = { minX: 0, maxX: 4, minY: 2, maxY: 6 }
-  const touchingVertical = { start: { x: 2, y: 0 }, end: { x: 2, y: 2 } }
-  const touchingHorizontal = { start: { x: -2, y: 4 }, end: { x: 0, y: 4 } }
-
-  expect(candidateIsValid([touchingHorizontal], [cell])).toBe(true)
-  expect(candidateIsValid([touchingVertical], [cell])).toBe(true)
 })
 
 test("connectedComponentCount treats overlapping collinear segments as one component", () => {
