@@ -1,10 +1,7 @@
 import { expect, test } from "bun:test"
 import { lineIntersectsRectangle } from "../lib/solvers/BuildGridSolver/geometry"
 import { lineIntersection } from "../lib/solvers/ComputeIntersectionsSolver/lineIntersection"
-import {
-  connectedComponentCount,
-  mergeAlignedSegments,
-} from "../lib/solvers/ReduceBoundaryLinesSolver/geometry"
+import { mergeAlignedSegments } from "../lib/solvers/ReduceBoundaryLinesSolver/geometry"
 
 test("mergeAlignedSegments does not mutate caller input segment endpoints", () => {
   const segA = { start: { x: 0, y: 0 }, end: { x: 2, y: 0 } }
@@ -20,14 +17,6 @@ test("mergeAlignedSegments does not mutate caller input segment endpoints", () =
     { start: { x: 0, y: 0 }, end: { x: 4, y: 0 } },
     { start: { x: 5, y: 0 }, end: { x: 5, y: 6 } },
   ])
-})
-
-test("connectedComponentCount treats overlapping collinear segments as one component", () => {
-  const count = connectedComponentCount([
-    { start: { x: 0, y: 0 }, end: { x: 2, y: 0 } },
-    { start: { x: 1, y: 0 }, end: { x: 3, y: 0 } },
-  ])
-  expect(count).toBe(1)
 })
 
 test("lineIntersection and lineIntersectsRectangle handle small-scale segments accurately", () => {

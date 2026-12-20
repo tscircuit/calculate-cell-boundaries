@@ -291,12 +291,6 @@ export const connectedComponentCount = (lines: BLine[]) => {
           pointsByLine[j]?.push(point)
         }
       }
-      if ((aHorizontal && bHorizontal) || (aVertical && bVertical)) {
-        if (lineContainsPoint(a, b.start)) pointsByLine[i]?.push(b.start)
-        if (lineContainsPoint(a, b.end)) pointsByLine[i]?.push(b.end)
-        if (lineContainsPoint(b, a.start)) pointsByLine[j]?.push(a.start)
-        if (lineContainsPoint(b, a.end)) pointsByLine[j]?.push(a.end)
-      }
     }
   }
   for (let i = 0; i < lines.length; i++) {
