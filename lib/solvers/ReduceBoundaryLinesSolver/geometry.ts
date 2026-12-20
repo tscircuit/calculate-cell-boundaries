@@ -112,8 +112,8 @@ const segmentCrossesRectInterior = (line: BLine, rect: InputRect) => {
     return (
       x1 > rect.minX + TOL &&
       x1 < rect.maxX - TOL &&
-      yMax > rect.minY - TOL &&
-      yMin < rect.maxY + TOL
+      yMax > rect.minY + TOL &&
+      yMin < rect.maxY - TOL
     )
   }
   if (Math.abs(y1 - y2) < TOL) {
@@ -290,6 +290,12 @@ export const connectedComponentCount = (lines: BLine[]) => {
           pointsByLine[i]?.push(point)
           pointsByLine[j]?.push(point)
         }
+      }
+      if ((aHorizontal && bHorizontal) || (aVertical && bVertical)) {
+        if (lineContainsPoint(a, b.start)) pointsByLine[i]?.push(b.start)
+        if (lineContainsPoint(a, b.end)) pointsByLine[i]?.push(b.end)
+        if (lineContainsPoint(b, a.start)) pointsByLine[j]?.push(a.start)
+        if (lineContainsPoint(b, a.end)) pointsByLine[j]?.push(a.end)
       }
     }
   }
@@ -512,14 +518,14 @@ export const mergeAlignedSegments = (segments: BLine[]): BLine[] => {
     let currentMerged: BLine | undefined
     for (const seg of segs) {
       if (!currentMerged) {
-        currentMerged = { ...seg }
+        currentMerged = { start: { ...seg.start }, end: { ...seg.end } }
         continue
       }
       if (seg.start.x <= currentMerged.end.x) {
         currentMerged.end.x = Math.max(currentMerged.end.x, seg.end.x)
       } else {
         mergedSegments.push(currentMerged)
-        currentMerged = { ...seg }
+        currentMerged = { start: { ...seg.start }, end: { ...seg.end } }
       }
     }
     if (currentMerged) mergedSegments.push(currentMerged)
@@ -535,14 +541,14 @@ export const mergeAlignedSegments = (segments: BLine[]): BLine[] => {
     let currentMerged: BLine | undefined
     for (const seg of segs) {
       if (!currentMerged) {
-        currentMerged = { ...seg }
+        currentMerged = { start: { ...seg.start }, end: { ...seg.end } }
         continue
       }
       if (seg.start.y <= currentMerged.end.y) {
         currentMerged.end.y = Math.max(currentMerged.end.y, seg.end.y)
       } else {
         mergedSegments.push(currentMerged)
-        currentMerged = { ...seg }
+        currentMerged = { start: { ...seg.start }, end: { ...seg.end } }
       }
     }
     if (currentMerged) mergedSegments.push(currentMerged)

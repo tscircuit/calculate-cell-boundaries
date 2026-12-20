@@ -25,7 +25,8 @@ const lineSegmentIntersection = (
   const x4 = p4.x,
     y4 = p4.y
   const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
-  if (Math.abs(denom) < 0.0001) return false
+  const scale = Math.hypot(x1 - x2, y1 - y2) * Math.hypot(x3 - x4, y3 - y4)
+  if (scale === 0 || Math.abs(denom) <= scale * 1e-9) return false
   const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / denom
   const u = -((x1 - x2) * (y1 - y3) - (y1 - y2) * (x1 - x3)) / denom
   return t >= 0 && t <= 1 && u >= 0 && u <= 1
