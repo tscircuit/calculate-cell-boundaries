@@ -65,7 +65,8 @@ async function toMatchCellBoundariesSnapshot(
   const svg = getSvgFromGraphicsObject(graphicsObject, {
     backgroundColor: "white",
   })
-  return expect(svg).toMatchSvgSnapshot(testPathOriginal, svgName)
+  await expect(svg).toMatchSvgSnapshot(testPathOriginal, svgName)
+  return { pass: true }
 }
 
 expect.extend({
