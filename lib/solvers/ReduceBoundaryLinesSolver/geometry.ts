@@ -112,8 +112,8 @@ const segmentCrossesRectInterior = (line: BLine, rect: InputRect) => {
     return (
       x1 > rect.minX + TOL &&
       x1 < rect.maxX - TOL &&
-      yMax > rect.minY - TOL &&
-      yMin < rect.maxY + TOL
+      yMax > rect.minY + TOL &&
+      yMin < rect.maxY - TOL
     )
   }
   if (Math.abs(y1 - y2) < TOL) {
@@ -290,6 +290,12 @@ export const connectedComponentCount = (lines: BLine[]) => {
           pointsByLine[i]?.push(point)
           pointsByLine[j]?.push(point)
         }
+      }
+      if ((aHorizontal && bHorizontal) || (aVertical && bVertical)) {
+        if (lineContainsPoint(a, b.start)) pointsByLine[i]?.push(b.start)
+        if (lineContainsPoint(a, b.end)) pointsByLine[i]?.push(b.end)
+        if (lineContainsPoint(b, a.start)) pointsByLine[j]?.push(a.start)
+        if (lineContainsPoint(b, a.end)) pointsByLine[j]?.push(a.end)
       }
     }
   }

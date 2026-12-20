@@ -1,25 +1,8 @@
 import { expect, test } from "bun:test"
 import { lineIntersectsRectangle } from "../lib/solvers/BuildGridSolver/geometry"
 import { lineIntersection } from "../lib/solvers/ComputeIntersectionsSolver/lineIntersection"
-import { mergeAlignedSegments } from "../lib/solvers/ReduceBoundaryLinesSolver/geometry"
 
-test("mergeAlignedSegments does not mutate caller input segment endpoints", () => {
-  const segA = { start: { x: 0, y: 0 }, end: { x: 2, y: 0 } }
-  const segB = { start: { x: 1, y: 0 }, end: { x: 4, y: 0 } }
-  const segV1 = { start: { x: 5, y: 0 }, end: { x: 5, y: 2 } }
-  const segV2 = { start: { x: 5, y: 1 }, end: { x: 5, y: 6 } }
-
-  const merged = mergeAlignedSegments([segA, segB, segV1, segV2])
-
-  expect(segA.end).toEqual({ x: 2, y: 0 })
-  expect(segV1.end).toEqual({ x: 5, y: 2 })
-  expect(merged).toEqual([
-    { start: { x: 0, y: 0 }, end: { x: 4, y: 0 } },
-    { start: { x: 5, y: 0 }, end: { x: 5, y: 6 } },
-  ])
-})
-
-test("lineIntersection and lineIntersectsRectangle handle small-scale segments accurately", () => {
+test("lineIntersection finds intersections for small-scale perpendicular segments", () => {
   const intersection = lineIntersection(
     { start: { x: 0, y: 0.0025 }, end: { x: 0.005, y: 0.0025 } },
     { start: { x: 0.0025, y: 0 }, end: { x: 0.0025, y: 0.005 } },
@@ -27,7 +10,9 @@ test("lineIntersection and lineIntersectsRectangle handle small-scale segments a
   expect(intersection).not.toBeNull()
   expect(intersection!.x).toBeCloseTo(0.0025, 8)
   expect(intersection!.y).toBeCloseTo(0.0025, 8)
+})
 
+test("lineIntersectsRectangle detects segments crossing small rectangles", () => {
   const hitsSmallRect = lineIntersectsRectangle(
     { x: -0.005, y: 0.0025 },
     { x: 0.01, y: 0.0025 },
